@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #081b33;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.pixel-outline {
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0px  2px 0 #000;
+}
+
+.pixel-outline-lg {
+  text-shadow:
+    -2px -2px 0 #000,
+     2px -2px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000,
+     0px -2px 0 #000,
+     0px  2px 0 #000,
+    -2px  0px 0 #000,
+     2px  0px 0 #000,
+     0px  4px 0 #000;
+}
+
+.pixel-panel {
+  background-color: rgba(11, 18, 32, 0.92);
+  border: 2px solid #3b4d6b;
+  box-shadow:
+    0 4px 0 #050a14,
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.pixel-btn {
+  border: 3px solid #090d16;
+  box-shadow:
+    0 4px 0 #090d16,
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 90ms ease-out, filter 120ms ease-out, opacity 120ms ease-out;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #090d16,
+    inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.45;
+  filter: grayscale(0.35);
+  cursor: not-allowed;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.safe-left {
+  padding-left: max(10px, env(safe-area-inset-left));
+}
+
+.safe-right {
+  padding-right: max(10px, env(safe-area-inset-right));
+}

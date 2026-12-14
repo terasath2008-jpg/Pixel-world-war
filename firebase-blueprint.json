@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "All-time personal-best world conquest record for a player on the global Pixel World War leaderboard.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID owning this record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public player display name shown on the leaderboard (never private email or PII).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "bestLandPct": {
+          "type": "number",
+          "description": "Highest-ever world land percentage owned in a single run (full float precision, 0 < bestLandPct <= 100)."
+        },
+        "startingNationName": {
+          "type": "string",
+          "description": "Name of the starting country chosen at the beginning of the record-setting run.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "startingNationCode": {
+          "type": "string",
+          "description": "ISO code of the starting country chosen at the beginning of the record-setting run.",
+          "minLength": 2,
+          "maxLength": 4,
+          "pattern": "^[A-Z]{2,4}$"
+        },
+        "achievedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bestLandPct was first reached (used for tie-breaking)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest record save."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "bestLandPct",
+        "startingNationName",
+        "startingNationCode",
+        "achievedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{playerId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Shared global all-time leaderboard storing one personal-best entry per player."
+    }
+  }
+}
